@@ -17,6 +17,12 @@ test("parses hex quantities", () => {
   assert.throws(() => parseHexQuantity("10"), RpcError);
 });
 
+test("accepts a zero balance", () => {
+  const sample = makeSample(ADDRESS, null, 0n, new Date("2024-01-01T00:00:00.000Z"));
+  assert.equal(sample.balance, "0");
+  assert.equal(sample.delta, "0");
+});
+
 test("computes deltas between samples", () => {
   const first = makeSample(ADDRESS, null, 100n, new Date("2024-01-01T00:00:00.000Z"));
   const second = makeSample(ADDRESS, 100n, 75n, new Date("2024-01-01T00:00:05.000Z"));
